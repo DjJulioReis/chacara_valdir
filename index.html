@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#193f31">
+    <meta name="description" content="Conheça a Chácara do Valdir: natureza, encontros especiais e momentos para guardar.">
+    <title>Chácara do Valdir — Lazer e natureza</title>
+    <link rel="icon" href="assets/chacara-logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="events-data.js" defer></script>
+    <script src="gallery-data.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="notice-bar">
+      <span class="notice-dot" aria-hidden="true"></span>
+      Um lugar para celebrar a vida ao ar livre
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner container">
+        <a class="brand" href="#inicio" aria-label="Chácara do Valdir — início">
+          <img class="brand-logo" src="assets/chacara-logo.png" alt="">
+          <span class="brand-copy">
+            <strong>Chácara do Valdir</strong>
+            <small>Lazer &amp; natureza</small>
+          </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-toggle-label">Menu</span>
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+          <a class="nav-link active" href="#inicio">Início</a>
+          <a class="nav-link" href="#sobre">Sobre nós</a>
+          <a class="nav-link" href="#atracoes">Atrações</a>
+          <a class="nav-link" href="#eventos">Eventos</a>
+          <a class="nav-link" href="#galeria">Galeria</a>
+          <a class="nav-link" href="#reservas">Reservas</a>
+          <a class="nav-link" href="#contato">Contato</a>
+          <a class="button button-small button-gold nav-cta" href="#eventos">Ver programação</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <img class="hero-art" src="assets/chacara-hero.png" alt="" fetchpriority="high">
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-inner container">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow-light"><span class="sun-icon" aria-hidden="true">✳</span> Seu refúgio de natureza e lazer</p>
+            <h1 id="hero-title">Viva momentos<br class="desktop-break"> inesquecíveis<br class="desktop-break"> em meio à natureza</h1>
+            <p class="hero-description">Um cenário acolhedor para reunir quem você gosta, celebrar e aproveitar o melhor da vida ao ar livre.</p>
+            <div class="hero-actions">
+              <a class="button button-gold" href="#eventos">Ver programação <span aria-hidden="true">↗</span></a>
+              <a class="button button-outline-light" href="#atracoes">Conhecer a chácara</a>
+            </div>
+            <p class="demo-note demo-note-light"><span aria-hidden="true">ⓘ</span> O ano do Baile do Hawaii Flashback é provisório; confirme os detalhes com a organização.</p>
+          </div>
+
+          <div class="booking-card agenda-hero-card" aria-labelledby="agenda-preview-title">
+            <div class="booking-card-heading">
+              <span class="booking-icon" aria-hidden="true">✦</span>
+              <div>
+                <p class="eyebrow">Agenda da chácara</p>
+                <h2 id="agenda-preview-title">Almoços, jantares e eventos</h2>
+              </div>
+            </div>
+            <p class="agenda-hero-copy">Confira os próximos eventos publicados; exemplos fictícios estão marcados como DEMONSTRAÇÃO.</p>
+            <div class="agenda-hero-categories" aria-label="Categorias da programação">
+              <span>Almoços</span>
+              <span>Jantares</span>
+              <span>Eventos próprios</span>
+            </div>
+            <a class="button button-green button-full" href="#eventos">Acessar programação <span aria-hidden="true">→</span></a>
+            <p class="form-disclaimer">Sem compra de ingressos · exemplos fictícios identificados.</p>
+          </div>
+        </div>
+        <a class="scroll-hint" href="#sobre" aria-label="Desça para conhecer a chácara"><span></span></a>
+      </section>
+
+      <section class="upcoming-events-section section-pad" id="eventos" aria-labelledby="upcoming-events-title">
+        <div class="container">
+          <div class="events-heading">
+            <div class="section-heading">
+              <span class="eyebrow">Agenda atualizada</span>
+              <h2 id="upcoming-events-title">Próximos eventos <em>na chácara</em></h2>
+              <p>Os próximos eventos publicados aparecem em ordem de data, com destaque para os quatro mais próximos.</p>
+            </div>
+          </div>
+          <div class="upcoming-empty-state" id="upcoming-events-empty">
+            <span class="upcoming-empty-icon" aria-hidden="true">◷</span>
+            <div>
+              <p class="event-kicker">Programação em atualização</p>
+              <h3>As próximas datas serão divulgadas</h3>
+              <p>Os cartazes disponíveis são de edições anteriores. Quando novos eventos futuros forem cadastrados e publicados, eles aparecerão nesta agenda.</p>
+            </div>
+            <a class="button button-outline-dark" href="#arquivo-eventos">Ver edições anteriores <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="event-card-grid upcoming-event-grid" id="upcoming-event-card-grid" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <section class="intro-section section-pad" id="sobre">
+        <div class="container intro-grid">
+          <div class="intro-label">
+            <span class="eyebrow">Um convite para desacelerar</span>
+            <span class="ornament" aria-hidden="true">✳</span>
+          </div>
+          <div class="intro-copy">
+            <h2>O melhor da vida acontece quando a gente <em>se encontra.</em></h2>
+            <p>A Chácara do Valdir é apresentada aqui como um espaço de celebração, bons encontros e conexão com a natureza. Um convite para viver o dia com calma e guardar boas histórias.</p>
+            <a class="text-link" href="#atracoes">Descubra o que você pode viver <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="intro-stamp" aria-label="Natureza, encontros e boas histórias">
+            <span aria-hidden="true">✳</span>
+            <small>Natureza<br>Encontros<br>Boas histórias</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="attractions-section section-pad" id="atracoes">
+        <div class="container">
+          <div class="section-heading centered">
+            <span class="eyebrow">Mais de um jeito de aproveitar</span>
+            <h2>Pesca, descanso e <em>celebração.</em></h2>
+            <p>Escolha sua experiência e consulte os detalhes com a equipe da chácara.</p>
+          </div>
+          <div class="attraction-grid">
+            <article class="attraction-card">
+              <div class="attraction-icon icon-leaf" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M7 24c8-11 20-11 29 0-9 11-21 11-29 0Z"/><path d="m7 24-5-7v14l5-7Zm29 0 8-7v14l-8-7Z"/><circle cx="27" cy="21" r="1.5" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <span class="card-number">01</span>
+              <h3>Pesque-solte &amp; pesque-pague</h3>
+              <p>Duas modalidades de pesca para aproveitar. Regras, tarifas, horários e estrutura precisam ser confirmados com a equipe.</p>
+            </article>
+            <article class="attraction-card">
+              <div class="attraction-icon icon-table" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="m5 22 19-15 19 15v19H5z"/><path d="M18 41V27h12v14m-20-19h28"/></svg>
+              </div>
+              <span class="card-number">02</span>
+              <h3>Suítes para locação</h3>
+              <p>Hospede-se na chácara e aproveite com mais calma. Consulte capacidade, valores, condições e disponibilidade.</p>
+            </article>
+            <article class="attraction-card">
+              <div class="attraction-icon icon-spark" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M24 5 28 19l14 5-14 5-4 14-4-14-14-5 14-5 4-14Z"/><path d="m39 5 1.5 5.5L46 12l-5.5 1.5L39 19l-1.5-5.5L32 12l5.5-1.5L39 5Z"/></svg>
+              </div>
+              <span class="card-number">03</span>
+              <h3>Espaço para eventos</h3>
+              <p>Além dos eventos próprios, o espaço também pode ser locado para celebrações particulares. Consulte estrutura e capacidade.</p>
+            </article>
+          </div>
+          <p class="events-disclaimer">Valores, regras, estrutura e disponibilidade dessas experiências ainda precisam ser confirmados com a equipe.</p>
+        </div>
+      </section>
+
+      <section class="events-section section-pad" id="arquivo-eventos">
+        <div class="container">
+          <div class="events-heading">
+            <div class="section-heading">
+              <span class="eyebrow">Arquivo de eventos</span>
+              <h2>Edições <em>anteriores</em></h2>
+              <p>Cartazes de referência, com a identificação da organização e uma página de detalhes por evento.</p>
+            </div>
+            <a class="button button-outline-dark" href="#eventos">Ver próximos eventos <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="event-card-grid" id="event-card-grid" aria-live="polite"></div>
+          <noscript><p class="events-disclaimer">Ative o JavaScript para visualizar as fichas de eventos desta demonstração.</p></noscript>
+          <p class="events-disclaimer">Todos os cartazes e valores exibidos são referências históricas de novembro e dezembro de 2026, não ofertas atuais. Novos eventos e publicações serão administrados pela equipe na versão futura.</p>
+        </div>
+      </section>
+
+      <section class="public-gallery-section section-pad" id="galeria">
+        <div class="container">
+          <div class="gallery-section-heading">
+            <div class="section-heading">
+              <span class="eyebrow">Álbum da chácara</span>
+              <h2>Momentos para <em>lembrar</em></h2>
+              <p>Galeria geral de fotos e vídeos; itens ligados a uma edição também aparecem nos detalhes daquele evento.</p>
+            </div>
+            <div class="public-gallery-filters" role="group" aria-label="Filtrar prévias da galeria">
+              <button type="button" class="gallery-filter active" data-public-gallery-filter="all" aria-pressed="true">Tudo</button>
+              <button type="button" class="gallery-filter" data-public-gallery-filter="photo" aria-pressed="false">Fotos</button>
+              <button type="button" class="gallery-filter" data-public-gallery-filter="video" aria-pressed="false">Vídeos</button>
+            </div>
+          </div>
+          <div class="public-gallery-grid" id="public-gallery-grid"></div>
+          <noscript><p class="gallery-disclaimer">Ative o JavaScript para visualizar as mídias demonstrativas da galeria.</p></noscript>
+          <p class="gallery-disclaimer">Esta galeria usa ilustrações locais de demonstração. Nenhum upload foi publicado ou salvo; na versão final, somente mídias aprovadas pela equipe serão exibidas.</p>
+        </div>
+      </section>
+
+      <section class="reservation-section section-pad" id="reservas">
+        <div class="container reservation-grid">
+          <div class="reservation-copy">
+            <span class="eyebrow eyebrow-light">Protótipo de solicitações</span>
+            <h2>Escolha como quer viver a <em>Chácara.</em></h2>
+            <p>Escolha uma mesa para almoço, jantar ou evento, ou consulte separadamente pesca, suítes e locação do espaço. Esta demonstração não consulta disponibilidade nem envia pedidos.</p>
+            <div class="reservation-benefit">
+              <span class="benefit-icon" aria-hidden="true">✳</span>
+              <span><strong>Serviços em áreas separadas</strong><small>Pesca, hospedagem e locação do espaço não fazem parte da agenda de refeições.</small></span>
+            </div>
+            <div class="reservation-benefit">
+              <span class="benefit-icon" aria-hidden="true">✳</span>
+              <span><strong>Escolha sua mesa</strong><small>O mapa abaixo é ilustrativo; a planta real ainda precisa ser definida.</small></span>
+            </div>
+          </div>
+          <div class="reservation-card request-card" id="reservation-card" role="group" aria-labelledby="reservation-title">
+            <div class="reservation-card-title">
+              <span class="booking-icon" aria-hidden="true">✦</span>
+              <div>
+                <p class="eyebrow">Solicitação demonstrativa</p>
+                <h3 id="reservation-title">Simular uma solicitação</h3>
+              </div>
+            </div>
+            <label for="service-type">O que você quer consultar?</label>
+            <select id="service-type" name="service-type">
+              <option value="table">Reserva de mesa</option>
+              <option value="pesque-solte">Pesque-solte</option>
+              <option value="pesque-pague">Pesque-pague</option>
+              <option value="suite">Hospedagem em suíte</option>
+              <option value="event-space">Locação do espaço para evento</option>
+            </select>
+
+            <fieldset class="request-fields" data-service-fields="table">
+              <legend>Preferências para a mesa</legend>
+              <div class="reservation-fields">
+                <div class="field">
+                  <label for="table-date">Data desejada</label>
+                  <input id="table-date" name="table-date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="table-period">Almoço, jantar ou evento</label>
+                  <select id="table-period" name="table-period" required>
+                    <option value="" selected disabled>Escolha uma opção</option>
+                    <option value="lunch">Almoço</option>
+                    <option value="dinner">Jantar</option>
+                    <option value="event">Evento da programação</option>
+                  </select>
+                </div>
+                <div class="field field-wide">
+                  <label for="table-guests">Pessoas no grupo</label>
+                  <input id="table-guests" name="table-guests" type="number" min="1" value="4" required>
+                </div>
+                <fieldset class="table-picker field-wide">
+                  <legend>Escolha uma mesa <span>Mapa demonstrativo</span></legend>
+                  <div class="table-options" role="group" aria-label="Mesas ilustrativas">
+                    <button class="table-option" type="button" data-table="01" aria-pressed="false"><span class="table-symbol" aria-hidden="true">▦</span><span>Mesa 01</span></button>
+                    <button class="table-option" type="button" data-table="02" aria-pressed="false"><span class="table-symbol" aria-hidden="true">▦</span><span>Mesa 02</span></button>
+                    <button class="table-option" type="button" data-table="03" aria-pressed="false"><span class="table-symbol" aria-hidden="true">▦</span><span>Mesa 03</span></button>
+                    <button class="table-option" type="button" data-table="04" aria-pressed="false"><span class="table-symbol" aria-hidden="true">▦</span><span>Mesa 04</span></button>
+                    <button class="table-option" type="button" data-table="05" aria-pressed="false"><span class="table-symbol" aria-hidden="true">▦</span><span>Mesa 05</span></button>
+                    <button class="table-option" type="button" data-table="06" aria-pressed="false"><span class="table-symbol" aria-hidden="true">▦</span><span>Mesa 06</span></button>
+                  </div>
+                  <p class="table-note">Quantidade, posição e capacidade das mesas precisam ser confirmadas com a equipe.</p>
+                </fieldset>
+              </div>
+            </fieldset>
+
+            <fieldset class="request-fields" data-service-fields="fishing" hidden>
+              <legend>Preferências para a pesca</legend>
+              <div class="reservation-fields">
+                <div class="field">
+                  <label for="fishing-date">Data desejada</label>
+                  <input id="fishing-date" name="fishing-date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="fishing-guests">Pessoas no grupo</label>
+                  <input id="fishing-guests" name="fishing-guests" type="number" min="1" value="2" required>
+                </div>
+                <p class="field-hint field-wide">Regras, horários, tarifas e disponibilidade não estão definidos nesta demonstração.</p>
+              </div>
+            </fieldset>
+
+            <fieldset class="request-fields" data-service-fields="suite" hidden>
+              <legend>Preferências para hospedagem</legend>
+              <div class="reservation-fields">
+                <div class="field">
+                  <label for="suite-checkin">Check-in desejado</label>
+                  <input id="suite-checkin" name="suite-checkin" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="suite-checkout">Check-out desejado</label>
+                  <input id="suite-checkout" name="suite-checkout" type="date" required>
+                </div>
+                <div class="field field-wide">
+                  <label for="suite-guests">Pessoas na hospedagem</label>
+                  <input id="suite-guests" name="suite-guests" type="number" min="1" value="2" required>
+                </div>
+                <p class="field-hint field-wide">Número de suítes, capacidade, tarifas e disponibilidade ainda precisam ser informados.</p>
+              </div>
+            </fieldset>
+
+            <fieldset class="request-fields" data-service-fields="event-space" hidden>
+              <legend>Preferências para o evento</legend>
+              <div class="reservation-fields">
+                <div class="field">
+                  <label for="event-date">Data desejada</label>
+                  <input id="event-date" name="event-date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="event-guests">Pessoas estimadas</label>
+                  <input id="event-guests" name="event-guests" type="number" min="1" required placeholder="A definir">
+                </div>
+                <div class="field field-wide">
+                  <label for="event-kind">Tipo de evento</label>
+                  <input id="event-kind" name="event-kind" type="text" required maxlength="80" placeholder="Ex.: aniversário, confraternização">
+                </div>
+                <p class="field-hint field-wide">Capacidade, estrutura, regras e disponibilidade precisam ser confirmadas.</p>
+              </div>
+            </fieldset>
+
+            <div class="reservation-fields contact-fields">
+              <div class="field">
+                <label for="request-name">Seu nome <span>(protótipo)</span></label>
+                <input id="request-name" name="request-name" type="text" autocomplete="off" maxlength="80" required>
+              </div>
+              <div class="field">
+                <label for="request-contact">E-mail ou WhatsApp <span>(protótipo)</span></label>
+                <input id="request-contact" name="request-contact" type="text" autocomplete="off" maxlength="120" required>
+              </div>
+            </div>
+            <button class="button button-gold button-full" type="button" id="simulate-request">Ver resumo demonstrativo <span aria-hidden="true">→</span></button>
+            <p class="form-disclaimer reservation-disclaimer">Protótipo: não envia nem salva dados, não consulta disponibilidade e não confirma reservas.</p>
+            <p class="form-disclaimer reservation-contact-cta">Para tirar dúvidas, <a href="https://wa.me/5541995444510" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Chácara do Valdir pelo WhatsApp: +55 41 99544-4510">fale com a equipe pelo WhatsApp</a>.</p>
+            <div class="form-message reservation-message" id="reservation-message" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section section-pad" id="contato">
+        <div class="container contact-inner">
+          <div class="contact-symbol" aria-hidden="true">
+            <svg viewBox="0 0 80 80"><path d="M40 8v14M19 16l9 10M8 39h14m36 0h14M52 26l9-10"/><path d="M14 49a26 26 0 0 1 52 0"/><path d="M12 57c10-8 19-8 28 0 9-8 18-8 28 0v13H12z"/></svg>
+          </div>
+          <div class="contact-copy">
+            <span class="eyebrow">Vamos conversar?</span>
+            <h2>Fale com a gente <em>diretamente.</em></h2>
+            <p><strong>Endereço:</strong> <a class="contact-link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Alameda%20da%20Granja%2072%2C%20Pontal%20do%20Paran%C3%A1%2C%20PR%2C%20Brazil" target="_blank" rel="noopener noreferrer">Rua Alameda da Granja 72, Pontal do Paraná, PR, Brazil</a></p>
+            <p><strong>WhatsApp:</strong> <a class="contact-link" href="https://wa.me/5541995444510" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Chácara do Valdir pelo WhatsApp: +55 41 99544-4510">(41) 99544-4510</a></p>
+          </div>
+          <a class="button button-green" href="https://wa.me/5541995444510" target="_blank" rel="noopener noreferrer" aria-label="Conversar com a Chácara do Valdir pelo WhatsApp">Chamar no WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand brand-footer" href="#inicio" aria-label="Chácara do Valdir — voltar ao início">
+          <img class="brand-logo" src="assets/chacara-logo.png" alt="">
+          <span class="brand-copy">
+            <strong>Chácara do Valdir</strong>
+            <small>Lazer &amp; natureza</small>
+          </span>
+        </a>
+        <p>Feito para celebrar os bons encontros.</p>
+        <div class="footer-links">
+          <div class="footer-contact">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Alameda%20da%20Granja%2072%2C%20Pontal%20do%20Paran%C3%A1%2C%20PR%2C%20Brazil" target="_blank" rel="noopener noreferrer">Rua Alameda da Granja 72, Pontal do Paraná, PR, Brazil</a>
+            <a href="https://wa.me/5541995444510" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Chácara do Valdir pelo WhatsApp: +55 41 99544-4510">WhatsApp: (41) 99544-4510</a>
+          </div>
+          <a class="admin-prototype-link" href="admin-prototipo.html">Ver protótipo administrativo <span aria-hidden="true">↗</span></a>
+          <a class="back-top" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <span>© <span id="current-year">2026</span> Chácara do Valdir</span>
+          <span>Programação e recursos desta página são demonstrativos.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

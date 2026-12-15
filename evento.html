@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#193f31">
+    <meta name="description" content="Detalhes demonstrativos de evento da Chácara do Valdir.">
+    <title>Detalhes do evento — Chácara do Valdir</title>
+    <link rel="icon" href="assets/chacara-logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="event-detail.css">
+    <script src="events-data.js" defer></script>
+    <script src="gallery-data.js" defer></script>
+    <script src="event-detail.js" defer></script>
+  </head>
+  <body class="event-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="event-page-header">
+      <a class="brand" href="index.html#inicio" aria-label="Chácara do Valdir — início">
+        <img class="brand-logo" src="assets/chacara-logo.png" alt="">
+        <span class="brand-copy"><strong>Chácara do Valdir</strong><small>Lazer &amp; natureza</small></span>
+      </a>
+      <a class="event-back-link" href="index.html#eventos">Voltar à programação <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="conteudo" class="event-detail-wrap">
+      <a class="event-back-link event-back-mobile" href="index.html#eventos">← Todos os eventos</a>
+      <div id="event-history-notice" class="event-history-notice" role="note" hidden>
+        <strong>Arquivo demonstrativo de edições anteriores.</strong>
+        Datas e valores vêm dos cartazes de referência enviados pelo cliente e não são ofertas atuais.
+      </div>
+      <div id="event-demo-notice" class="event-history-notice event-demo-notice" role="note" hidden>
+        <strong>DEMONSTRAÇÃO · evento fictício.</strong>
+        Nome, data e valores são exemplos inventados para apresentar o protótipo; não representam evento ou oferta real.
+      </div>
+
+      <article id="event-detail" class="event-detail" hidden>
+        <div class="event-detail-heading">
+          <div>
+            <span id="event-organizer-type" class="event-organizer-tag"></span>
+            <span id="event-demo-badge" class="event-demo-tag" hidden>DEMONSTRAÇÃO</span>
+            <p id="event-date" class="event-card-date"></p>
+            <p id="event-date-note" class="event-date-note" hidden></p>
+            <h1 id="event-title"></h1>
+            <p id="event-organizer"></p>
+            <p id="event-description"></p>
+            <p id="event-specific-contact" class="event-specific-contact" hidden>
+              Informações pelo WhatsApp deste evento:
+              <a id="event-contact-link" target="_blank" rel="noopener noreferrer"></a>
+            </p>
+          </div>
+          <figure class="event-detail-poster">
+            <img id="event-image" alt="">
+          </figure>
+        </div>
+
+        <div class="event-detail-grid">
+          <section class="event-detail-panel" aria-labelledby="schedule-title">
+            <p class="eyebrow">DETALHES DO EVENTO</p>
+            <h2 id="schedule-title">Programação</h2>
+            <div id="event-schedule" class="event-detail-list"></div>
+          </section>
+          <section class="event-detail-panel" aria-labelledby="meals-title">
+            <p id="event-meals-eyebrow" class="eyebrow">Refeições</p>
+            <h2 id="meals-title">Refeições</h2>
+            <div id="event-meals" class="event-detail-list"></div>
+          </section>
+          <section class="event-detail-panel" aria-labelledby="prices-title">
+            <p id="event-prices-eyebrow" class="eyebrow">Valores informativos</p>
+            <h2 id="prices-title">Valores anunciados</h2>
+            <div id="event-prices" class="event-detail-list"></div>
+          </section>
+          <section class="event-detail-panel event-seat-map-panel" aria-labelledby="tables-title">
+            <p id="event-tables-eyebrow" class="eyebrow">Opções de mesa</p>
+            <h2 id="tables-title">Mesas</h2>
+            <div id="event-tables" class="event-detail-list"></div>
+            <p id="event-seat-free-note" class="event-seat-free-note" hidden>Evento gratuito: o mapa de mesas não é exibido.</p>
+            <div id="event-seat-map" class="event-seat-map" hidden aria-labelledby="seat-map-heading">
+              <h3 id="seat-map-heading">Mapa demonstrativo de mesas</h3>
+              <p class="seat-map-plan-note">Planta inspirada na referência, com cerca de 20% menos mesas. Tipos e quantidades são ilustrativos; nenhum preço impresso na imagem foi adotado.</p>
+              <p class="seat-map-note">Os círculos coloridos podem ser selecionados nesta prévia; o círculo escuro com contorno dourado indica sua seleção visual. Disponibilidade real não é consultada nem garantida, e nenhum pedido ou reserva é enviado.</p>
+              <dialog id="seat-request-dialog" class="seat-request-dialog" aria-labelledby="seat-request-title" aria-describedby="seat-request-table seat-request-value">
+                <div class="seat-request-panel">
+                  <div class="seat-request-heading">
+                    <div>
+                      <p class="eyebrow">SOLICITAÇÃO DEMONSTRATIVA</p>
+                      <h2 id="seat-request-title">Reservar mesa</h2>
+                    </div>
+                    <button type="button" class="seat-request-close" id="seat-request-close" aria-label="Fechar janela de reserva" autofocus>×</button>
+                  </div>
+                  <p id="seat-request-table" class="seat-request-summary"></p>
+                  <p id="seat-request-value" class="seat-request-value"></p>
+                  <div class="seat-request-actions">
+                    <button type="button" class="seat-request-primary" id="seat-request-demo">Solicitar esta mesa (demonstração)</button>
+                    <button type="button" class="seat-request-secondary" id="seat-request-change">Voltar para trocar mesa</button>
+                  </div>
+                  <p id="seat-request-feedback" class="seat-request-feedback" role="status" aria-live="polite"></p>
+                </div>
+              </dialog>
+              <p id="seat-map-empty" class="event-detail-empty" hidden>Este evento pago ainda não tem tipos de mesa configurados.</p>
+              <div id="seat-map-legend" class="seat-map-legend" aria-label="Legenda de tipos e seleção"></div>
+              <div class="seat-map" role="group" aria-label="Planta demonstrativa do evento">
+                <div class="seat-map-top">
+                  <span class="seat-map-landmark">WC feminino</span>
+                  <span class="seat-map-stage">Palco</span>
+                  <span class="seat-map-landmark">WC masculino</span>
+                </div>
+                <div class="seat-map-main">
+                  <section class="seat-map-zone seat-map-left" aria-labelledby="seat-map-left-title">
+                    <h4 id="seat-map-left-title">Camarote · cozinha · churrasqueira</h4>
+                    <div id="seat-map-left-tables" class="seat-map-tables"></div>
+                  </section>
+                  <div class="seat-map-dancefloor" aria-label="Pista central">Pista</div>
+                  <section class="seat-map-zone seat-map-right" aria-labelledby="seat-map-right-title">
+                    <h4 id="seat-map-right-title">Bar antigo</h4>
+                    <div id="seat-map-right-tables" class="seat-map-tables"></div>
+                  </section>
+                </div>
+                <section class="seat-map-zone seat-map-bottom" aria-labelledby="seat-map-bottom-title">
+                  <h4 id="seat-map-bottom-title">Setor próximo à entrada</h4>
+                  <div id="seat-map-bottom-tables" class="seat-map-tables"></div>
+                </section>
+                <div class="seat-map-footer">
+                  <span>Entrada</span>
+                  <span>Caixas</span>
+                  <span>Bar</span>
+                </div>
+              </div>
+              <p id="event-seat-map-feedback" class="event-detail-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+
+        <section id="event-related-gallery" class="event-related-gallery" hidden aria-labelledby="related-gallery-title">
+          <p class="eyebrow">GALERIA DO EVENTO</p>
+          <h2 id="related-gallery-title">Memórias desta edição</h2>
+          <p class="event-related-gallery-note">Itens associados também continuam na galeria geral.</p>
+          <p id="event-related-gallery-empty" class="event-detail-empty" hidden>Nenhuma mídia publicada está vinculada a esta edição.</p>
+          <div id="event-related-gallery-grid" class="public-gallery-grid event-related-gallery-grid"></div>
+        </section>
+      </article>
+
+      <section id="event-not-found" class="event-not-found" hidden aria-labelledby="event-not-found-title">
+        <h1 id="event-not-found-title">Evento não encontrado</h1>
+        <p>Este link não corresponde a um evento desta demonstração.</p>
+        <a class="button button-green" href="index.html#eventos">Voltar à programação</a>
+      </section>
+    </main>
+
+    <footer class="event-page-footer">
+      <span>Chácara do Valdir · Protótipo navegável</span>
+      <div class="event-footer-contact">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Alameda%20da%20Granja%2072%2C%20Pontal%20do%20Paran%C3%A1%2C%20PR%2C%20Brazil" target="_blank" rel="noopener noreferrer">Rua Alameda da Granja 72, Pontal do Paraná, PR, Brazil</a>
+        <a href="https://wa.me/5541995444510" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Chácara do Valdir pelo WhatsApp: +55 41 99544-4510">WhatsApp: (41) 99544-4510</a>
+      </div>
+      <span>Esta página não vende ingressos nem confirma reservas.</span>
+    </footer>
+  </body>
+</html>

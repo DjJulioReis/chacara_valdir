@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#193f31">
+    <meta name="description" content="Protótipo navegável do painel administrativo da Chácara do Valdir.">
+    <title>Painel administrativo — Protótipo | Chácara do Valdir</title>
+    <link rel="icon" href="assets/chacara-logo.png" type="image/png">
+    <link rel="stylesheet" href="admin.css">
+    <script src="events-data.js" defer></script>
+    <script src="gallery-data.js" defer></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="prototype-header">
+      <a class="admin-brand" href="index.html">
+        <img class="admin-brand-logo" src="assets/chacara-logo.png" alt="">
+        <span><strong>Chácara do Valdir</strong><small>Painel administrativo</small></span>
+      </a>
+      <span class="prototype-badge"><span aria-hidden="true">●</span> Protótipo de apresentação</span>
+      <a class="return-site" href="index.html">Voltar ao site <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="conteudo">
+      <section class="login-preview" id="login-preview" aria-labelledby="login-title">
+        <div class="login-card">
+          <div class="login-card-brand">
+            <img class="admin-brand-logo" src="assets/chacara-logo.png" alt="">
+            <span><strong>Chácara do Valdir</strong><small>Área administrativa</small></span>
+          </div>
+          <p class="eyebrow">Acesso reservado à equipe</p>
+          <h1 id="login-title">Boas histórias,<br>bem organizadas.</h1>
+          <p class="login-description">Este é um estudo visual da futura tela de acesso. Login e proteção de conta ainda não estão implementados.</p>
+          <div class="login-fields" aria-label="Campos ilustrativos, desativados">
+            <label for="demo-email">E-mail</label>
+            <input id="demo-email" type="email" placeholder="Definido na configuração real" disabled>
+            <label for="demo-password">Senha</label>
+            <input id="demo-password" type="password" placeholder="Não digite credenciais neste protótipo" disabled>
+          </div>
+          <button class="admin-button admin-button-primary admin-button-full" type="button" id="open-dashboard">Visualizar painel demonstrativo <span aria-hidden="true">→</span></button>
+          <p class="demo-callout">Demonstração sem autenticação. Não informe senhas nem dados reais.</p>
+        </div>
+        <div class="login-art" aria-hidden="true">
+          <img src="assets/chacara.svg" alt="">
+          <div class="login-art-caption"><span>Chácara do Valdir</span><small>Natureza, encontros e boas histórias.</small></div>
+        </div>
+      </section>
+
+      <section class="admin-dashboard" id="admin-dashboard" hidden aria-labelledby="dashboard-title">
+        <aside class="admin-sidebar">
+          <a class="admin-brand sidebar-brand" href="index.html">
+            <img class="admin-brand-logo" src="assets/chacara-logo.png" alt="">
+            <span><strong>Chácara do Valdir</strong><small>Painel da equipe</small></span>
+          </a>
+          <p class="sidebar-label">MENU</p>
+          <nav class="admin-nav" aria-label="Navegação do painel">
+            <a class="admin-nav-link active" href="#dashboard-title"><span aria-hidden="true">⌂</span> Visão geral</a>
+            <a class="admin-nav-link" href="#event-management"><span aria-hidden="true">▣</span> Eventos</a>
+            <a class="admin-nav-link" href="#galeria"><span aria-hidden="true">▧</span> Fotos e vídeos</a>
+            <a class="admin-nav-link" href="#solicitacoes"><span aria-hidden="true">◷</span> Solicitações</a>
+          </nav>
+          <div class="sidebar-bottom">
+            <span class="admin-avatar" aria-hidden="true">CV</span>
+            <span class="sidebar-user"><strong>Conta demonstrativa</strong><small>Sem login ativo</small></span>
+            <button type="button" class="sidebar-exit" id="back-to-login" aria-label="Voltar à tela de acesso demonstrativa">↗</button>
+          </div>
+        </aside>
+
+        <div class="dashboard-content">
+          <div class="dashboard-topbar">
+            <div class="breadcrumb">Painel <span>/</span> Visão geral</div>
+            <div class="dashboard-top-actions">
+              <span class="dashboard-state"><span aria-hidden="true">●</span> Ambiente demonstrativo</span>
+              <a href="index.html">Ver site <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="prototype-alert" role="note">
+            <span class="alert-icon" aria-hidden="true">ⓘ</span>
+            <p><strong>Protótipo de interface.</strong> Não há autenticação, envio ao servidor nem salvamento. As imagens e contagens são exemplos; prévias adicionadas ficam somente nesta página.</p>
+          </div>
+
+          <section class="dashboard-intro" id="visao-geral">
+            <div>
+              <p class="eyebrow">ÁREA ADMINISTRATIVA · DEMONSTRAÇÃO</p>
+              <h1 id="dashboard-title" tabindex="-1">Um espaço para cuidar dos <em>detalhes.</em></h1>
+              <p>Uma primeira ideia de como organizar eventos, galeria e solicitações da chácara.</p>
+            </div>
+            <button class="admin-button admin-button-secondary" type="button" id="dashboard-login-shortcut">Tela de acesso <span aria-hidden="true">↗</span></button>
+          </section>
+
+          <section class="summary-grid" aria-label="Indicadores ilustrativos">
+            <article class="summary-card">
+              <span class="summary-icon summary-icon-green" aria-hidden="true">▧</span>
+              <span class="summary-label">Mídias de exemplo</span>
+              <strong id="media-count">3</strong>
+              <small>Fotos e vídeos ilustrativos</small>
+            </article>
+            <article class="summary-card">
+              <span class="summary-icon summary-icon-gold" aria-hidden="true">✓</span>
+              <span class="summary-label">Publicadas na demonstração</span>
+              <strong id="published-count">2</strong>
+              <small>Visibilidade simulada</small>
+            </article>
+            <article class="summary-card">
+              <span class="summary-icon summary-icon-earth" aria-hidden="true">◷</span>
+              <span class="summary-label">Solicitações reais</span>
+              <strong>—</strong>
+              <small>Fluxo ainda não conectado</small>
+            </article>
+          </section>
+
+          <section class="event-admin-panel" id="event-management" aria-labelledby="event-admin-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">CADASTRO DE EVENTOS · DEMONSTRAÇÃO</p>
+                <h2 id="event-admin-title">Eventos da casa e de terceiros</h2>
+                <p>Edite as fichas e confira uma prévia local do conteúdo.</p>
+              </div>
+            </div>
+
+            <div class="event-admin-toolbar">
+              <div>
+                <label for="event-record-picker">Ficha de exemplo</label>
+                <select id="event-record-picker" aria-label="Escolher ficha de evento para editar"></select>
+              </div>
+              <button type="button" class="admin-button admin-button-secondary" id="new-event-demo">Novo evento demo <span aria-hidden="true">＋</span></button>
+            </div>
+
+            <div class="event-editor-workspace">
+              <div class="event-editor-fields" id="event-editor-fields" role="group" aria-label="Campos demonstrativos do evento">
+                <div class="event-editor-field">
+                  <label for="admin-event-title">Nome do evento</label>
+                  <input id="admin-event-title" type="text" maxlength="100" required>
+                </div>
+                <div class="event-editor-field event-editor-two-fields">
+                  <div>
+                    <label for="admin-organizer-type">Organização</label>
+                    <select id="admin-organizer-type">
+                      <option value="house">Chácara</option>
+                      <option value="third-party">Terceiro</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="admin-organizer-name">Nome do organizador</label>
+                    <input id="admin-organizer-name" type="text" maxlength="100" required>
+                  </div>
+                </div>
+                <div class="event-editor-two-fields">
+                  <div class="event-editor-field">
+                    <label for="admin-event-date">Data (se definida)</label>
+                    <input id="admin-event-date" type="date">
+                  </div>
+                  <div class="event-editor-field">
+                    <label for="admin-event-image">Miniatura / cartaz</label>
+                    <input id="admin-event-image" type="file" accept="image/jpeg,image/png,image/webp">
+                  </div>
+                </div>
+                <div class="event-editor-field">
+                  <label for="admin-event-date-note">Observação da data</label>
+                  <input id="admin-event-date-note" type="text" maxlength="240" placeholder="Ex.: ano inferido; confirmar com a organização">
+                </div>
+                <div class="event-editor-field">
+                  <label for="admin-event-contact-phone">WhatsApp específico do evento (opcional)</label>
+                  <input id="admin-event-contact-phone" type="tel" maxlength="40" placeholder="Ex.: (41) 99999-9999">
+                </div>
+                <p class="event-editor-help">Imagem apenas para prévia local; não há envio. JPG, PNG ou WebP até 15 MB.</p>
+                <div class="event-editor-field">
+                  <label for="admin-event-description">Descrição</label>
+                  <textarea id="admin-event-description" rows="3" maxlength="800"></textarea>
+                </div>
+                <div class="event-editor-field">
+                  <label for="admin-event-schedule">Programação / horários</label>
+                  <textarea id="admin-event-schedule" rows="3" placeholder="Uma informação por linha"></textarea>
+                </div>
+                <div class="event-editor-field">
+                  <label for="admin-event-prices">Valores</label>
+                  <textarea id="admin-event-prices" rows="3" placeholder="Ex.: Entrada — R$ 0,00 — descrição"></textarea>
+                </div>
+                <div class="event-editor-field">
+                  <label for="admin-event-meals">Refeições</label>
+                  <textarea id="admin-event-meals" rows="3" placeholder="Ex.: Almoço — descrição do cardápio"></textarea>
+                </div>
+                <div class="event-editor-field">
+                  <label for="admin-event-tables">Mesas e opções</label>
+                  <textarea id="admin-event-tables" rows="3" placeholder="Ex.: Mesa — informação cadastrada"></textarea>
+                </div>
+                <div class="event-editor-field">
+                  <label for="admin-event-admission">Entrada do evento</label>
+                  <select id="admin-event-admission">
+                    <option value="paid">Evento pago · mapa demonstrativo</option>
+                    <option value="free">Evento gratuito · sem mapa público</option>
+                  </select>
+                </div>
+                <fieldset class="seat-type-editor">
+                  <legend>Tipos e quantidades de mesa</legend>
+                  <p class="event-editor-help">A planta de exemplo tem cerca de 20% menos posições que a referência. Tipos, capacidades, quantidades e valores são demonstrativos; valores preenchidos devem ser validados. Nenhum preço da imagem foi adotado.</p>
+                  <div id="admin-seat-types" class="seat-type-rows"></div>
+                  <p id="seat-type-editor-feedback" class="event-editor-feedback" role="status" aria-live="polite"></p>
+                  <button type="button" class="admin-button admin-button-secondary" id="add-seat-type">Adicionar tipo de mesa <span aria-hidden="true">＋</span></button>
+                </fieldset>
+                <details class="seat-plan-reference">
+                  <summary>Consultar a planta enviada como referência</summary>
+                  <p>As posições e tipos foram adaptados para a demonstração. Nenhum preço impresso nesta imagem foi cadastrado como valor real.</p>
+                  <img src="assets/planta-mesas-referencia.png" alt="Planta de referência enviada pelo cliente, com palco, pista, serviços e mesas em três cores">
+                </details>
+                <label class="event-publication-toggle" for="admin-event-published">
+                  <input id="admin-event-published" type="checkbox">
+                  <span><strong>Publicado na demonstração</strong><small>Este controle não publica no site.</small></span>
+                </label>
+                <div class="event-editor-actions">
+                  <button type="button" class="admin-button admin-button-primary" id="update-event-demo">Atualizar prévia local <span aria-hidden="true">→</span></button>
+                  <button type="button" class="admin-button admin-button-secondary" id="remove-demo-event" disabled>Remover evento DEMONSTRAÇÃO</button>
+                  <span id="event-image-feedback" class="event-editor-feedback" role="status" aria-live="polite"></span>
+                </div>
+                <p id="remove-demo-event-help" class="event-editor-help">Somente eventos fictícios DEMONSTRAÇÃO podem ser removidos; a ação altera apenas esta prévia.</p>
+                <p id="event-editor-feedback" class="event-editor-feedback" role="status" aria-live="polite"></p>
+                <p class="event-editor-help">Os campos e alterações existem apenas nesta página e são descartados ao sair. Não há login, salvamento, publicação real, compra ou reserva.</p>
+              </div>
+
+              <aside class="event-admin-preview" aria-labelledby="event-admin-preview-heading">
+                <div class="event-admin-preview-header">
+                  <div>
+                    <p class="eyebrow">PRÉVIA LOCAL</p>
+                    <h3 id="event-admin-preview-heading">Detalhe do evento</h3>
+                  </div>
+                  <span id="event-admin-preview-state" class="event-admin-preview-state">Rascunho</span>
+                </div>
+                <img id="event-admin-preview-image" class="event-admin-preview-image" src="assets/chacara.svg" alt="">
+                <div class="event-admin-preview-body">
+                  <p id="event-admin-preview-date" class="event-admin-preview-date"></p>
+                  <p id="event-admin-preview-date-note" class="event-admin-preview-note" hidden></p>
+                  <p id="event-admin-preview-organizer" class="event-admin-preview-organizer"></p>
+                  <h4 id="event-admin-preview-title"></h4>
+                  <p id="event-admin-preview-description" class="event-admin-preview-description"></p>
+                  <div class="event-admin-preview-section"><strong>Programação</strong><p id="event-admin-preview-schedule"></p></div>
+                  <div class="event-admin-preview-section"><strong>Valores</strong><p id="event-admin-preview-prices"></p></div>
+                  <div class="event-admin-preview-section"><strong>Refeições</strong><p id="event-admin-preview-meals"></p></div>
+                  <div class="event-admin-preview-section"><strong>Mesas</strong><p id="event-admin-preview-tables"></p></div>
+                  <div class="event-admin-preview-section"><strong>Entrada</strong><p id="event-admin-preview-admission"></p></div>
+                  <div class="event-admin-preview-section"><strong>Mapa de demonstração</strong><p id="event-admin-preview-seat-types"></p></div>
+                  <div class="event-admin-preview-section" id="event-admin-preview-contact-section" hidden><strong>WhatsApp específico</strong><p id="event-admin-preview-contact"></p></div>
+                  <p class="event-admin-preview-note">Prévia administrativa; nada foi gravado ou publicado.</p>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="gallery-panel" id="galeria" aria-labelledby="gallery-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">MEMÓRIAS DA CHÁCARA</p>
+                <h2 id="gallery-title">Fotos e vídeos</h2>
+                <p>Edite as informações da mídia e vincule-a, se desejar, a uma edição passada.</p>
+              </div>
+              <button class="admin-button admin-button-primary" type="button" id="choose-media">Adicionar mídia <span aria-hidden="true">＋</span></button>
+              <input id="media-picker" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" multiple hidden>
+            </div>
+
+            <div class="upload-guidance">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <p><strong>Selecionar arquivos para pré-visualização</strong><small>JPG, PNG ou WebP até 15 MB · MP4 ou WebM até 100 MB. Arquivos não saem do navegador.</small></p>
+              <button type="button" class="upload-link" id="select-media">Escolher arquivos</button>
+            </div>
+            <p class="upload-feedback" id="upload-feedback" role="status" aria-live="polite"></p>
+
+            <div class="gallery-filter-row">
+              <div class="gallery-tabs" role="group" aria-label="Filtrar mídia demonstrativa">
+                <button type="button" class="gallery-tab active" data-filter="all" aria-pressed="true">Todas</button>
+                <button type="button" class="gallery-tab" data-filter="image" aria-pressed="false">Fotos</button>
+                <button type="button" class="gallery-tab" data-filter="video" aria-pressed="false">Vídeos</button>
+              </div>
+              <span class="gallery-count" id="gallery-count">4 itens demonstrativos</span>
+            </div>
+
+            <div class="media-grid" id="media-grid"></div>
+            <noscript><p class="upload-feedback">Ative o JavaScript para visualizar as mídias desta demonstração.</p></noscript>
+            <section id="media-editor" class="media-editor" hidden aria-labelledby="media-editor-title">
+              <div>
+                <p class="eyebrow">EDIÇÃO LOCAL · DEMONSTRAÇÃO</p>
+                <h3 id="media-editor-title">Informações da mídia</h3>
+              </div>
+              <div class="media-editor-fields">
+                <div class="event-editor-field">
+                  <label for="media-title">Título</label>
+                  <input id="media-title" type="text" maxlength="100" required>
+                </div>
+                <div class="event-editor-field">
+                  <label for="media-description">Descrição</label>
+                  <textarea id="media-description" rows="3" maxlength="300"></textarea>
+                </div>
+                <div class="event-editor-field">
+                  <label for="media-event">Vincular a uma edição passada (opcional)</label>
+                  <select id="media-event"><option value="">Galeria geral, sem evento vinculado</option></select>
+                </div>
+              </div>
+              <div class="media-editor-actions">
+                <button type="button" class="admin-button admin-button-primary" id="save-media-edit">Atualizar prévia local</button>
+                <button type="button" class="admin-button admin-button-secondary" id="cancel-media-edit">Cancelar edição</button>
+              </div>
+              <p class="media-editor-note">O vínculo é opcional e pode apontar para uma edição passada. A edição nesta tela não altera as páginas públicas; um exemplo já cadastrado ilustra a galeria geral e o detalhe do evento. Arquivos e alterações ficam só nesta prévia e são descartados ao sair.</p>
+              <p id="media-editor-feedback" class="upload-feedback" role="status" aria-live="polite"></p>
+            </section>
+          </section>
+
+          <section class="requests-panel" id="solicitacoes" aria-labelledby="requests-title">
+            <div class="requests-heading">
+              <div>
+                <p class="eyebrow">PEDIDOS E RESERVAS</p>
+                <h2 id="requests-title">Solicitações</h2>
+              </div>
+              <span class="future-feature-tag">Etapa futura</span>
+            </div>
+            <div class="requests-empty">
+              <span aria-hidden="true">◷</span>
+              <div><strong>Área prevista para acompanhar pedidos</strong><p>Calendário, regras, mesas e capacidade ainda serão definidos com o cliente. Este protótipo não contém solicitações reais.</p></div>
+            </div>
+          </section>
+
+          <footer class="dashboard-footer">
+            <span>Chácara do Valdir · Protótipo visual</span>
+            <a href="index.html">Voltar ao site público <span aria-hidden="true">↗</span></a>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
