@@ -61,7 +61,7 @@ function createSeatMapLegendItem(colorClass, label) {
   return item;
 }
 
-function renderSeatMap(event) {
+function renderSeatMap(event, isPastEvent) {
   const map = document.querySelector("#event-seat-map");
   const freeNote = document.querySelector("#event-seat-free-note");
   const requestDialog = document.querySelector("#seat-request-dialog");
@@ -71,9 +71,16 @@ function renderSeatMap(event) {
     requestDialog.onclose = null;
     requestDialog.close();
   }
+  requestFeedback.textContent = "";
+  if (isPastEvent) {
+    map.hidden = true;
+    freeNote.hidden = true;
+    document.querySelector("#event-tables").replaceChildren();
+    return;
+  }
+
   map.hidden = !isPaid;
   freeNote.hidden = isPaid;
-  requestFeedback.textContent = "";
   if (!isPaid) return;
 
   const seatTypes = (event.seatTypes || []).filter(
@@ -317,14 +324,18 @@ if (!eventRecord) {
     (item) => [item.label, item.description, item.value],
     isDemoEvent ? "Nenhum valor fictício foi cadastrado para este exemplo." : "O cartaz de referência não informa valores para esta edição.",
   );
-  renderTables(
-    document.querySelector("#event-tables"),
-    eventRecord.tables,
-    isDemoEvent
-      ? "Nenhuma opção de mesa fictícia foi cadastrada para este exemplo."
-      : "O cartaz de referência não informa opções de mesa para esta edição.",
-  );
-  renderSeatMap(eventRecord);
+  const seatPanel = document.querySelector(".event-seat-map-panel");
+  seatPanel.hidden = isPastEvent;
+  if (!isPastEvent) {
+    renderTables(
+      document.querySelector("#event-tables"),
+      eventRecord.tables,
+      isDemoEvent
+        ? "Nenhuma opção de mesa fictícia foi cadastrada para este exemplo."
+        : "O cartaz de referência não informa opções de mesa para esta edição.",
+    );
+  }
+  renderSeatMap(eventRecord, isPastEvent);
   renderRelatedGallery(eventRecord, isPastEvent);
   eventDetail.hidden = false;
 }
