@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#b7c28c"/><stop offset="1" stop-color="#63784a"/></linearGradient>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#a56c3d"/><stop offset="1" stop-color="#66452e"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="480" cy="76" r="40" fill="#f0d99c" opacity=".8"/>
+  <path d="M0 204c110-84 190-70 282-27 90 43 158 24 238-25 46-28 86-35 120-17v225H0z" fill="#547149"/>
+  <g fill="#304e37"><circle cx="77" cy="127" r="72"/><circle cx="139" cy="147" r="57"/><circle cx="566" cy="132" r="83"/></g>
+  <g stroke="#54422e" stroke-width="10"><path d="M92 158v107m470-106v109"/></g>
+  <path d="M115 226h421l-35 34H149z" fill="url(#wood)"/>
+  <path d="M130 213h390v27H130z" fill="#c38a53"/>
+  <path d="M169 238v72m291-72v72" stroke="#60452e" stroke-width="12"/>
+  <path d="M216 210c2-38 31-63 66-63s64 25 66 63" fill="#ece3cd" opacity=".9"/>
+  <path d="M200 211h164" stroke="#f8efd9" stroke-width="10"/>
+  <g fill="#f1d88e"><circle cx="266" cy="197" r="5"/><circle cx="297" cy="195" r="5"/><circle cx="330" cy="198" r="5"/></g>
+  <path d="M0 307c133-28 224-17 313 4 113 27 219 26 327-1v50H0z" fill="#385a3b"/>
+</svg>
